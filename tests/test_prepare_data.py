@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from PIL import Image
 import pytest
+from PIL import Image
 
 from scripts.prepare_data import collect_images, inspect_image, stratified_split, write_manifests
 
@@ -49,7 +49,12 @@ def test_split_requires_enough_examples_for_each_class(tmp_path: Path) -> None:
     make_class_folders(tmp_path, images_per_class=2)
 
     with pytest.raises(ValueError, match="at least 3 images"):
-        stratified_split(collect_images(tmp_path)[0], seed=42, train_fraction=0.7, validation_fraction=0.15)
+        stratified_split(
+            collect_images(tmp_path)[0],
+            seed=42,
+            train_fraction=0.7,
+            validation_fraction=0.15,
+        )
 
 
 def test_manifests_include_header_and_labels(tmp_path: Path) -> None:
@@ -59,7 +64,8 @@ def test_manifests_include_header_and_labels(tmp_path: Path) -> None:
 
     write_manifests(splits, tmp_path / "manifests", relative_to=tmp_path)
 
-    assert (tmp_path / "manifests" / "train.csv").read_text(encoding="utf-8").startswith("path,label\n")
+    train_manifest = (tmp_path / "manifests" / "train.csv").read_text(encoding="utf-8")
+    assert train_manifest.startswith("path,label\n")
 
 
 def test_integrity_check_skips_unreadable_images(tmp_path: Path) -> None:
