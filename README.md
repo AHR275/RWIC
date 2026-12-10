@@ -40,7 +40,7 @@ The first training run downloads MobileNetV3 Small's pretrained weights. Trainin
 Install the inference extra so the service can load the trained checkpoint:
 
 ```powershell
-\.venv\Scripts\python.exe -m pip install -e ".[inference]"
+.\.venv\Scripts\python.exe -m pip install -e ".[inference]"
 ```
 
 By default the service loads `models/best_model.pt`. Set `RWIC_MODEL_PATH` if the checkpoint is stored elsewhere. Without a checkpoint, the API still starts, `/health` reports `model_loaded: false`, and `/predict` responds with HTTP 503.
@@ -50,6 +50,18 @@ By default the service loads `models/best_model.pt`. Set `RWIC_MODEL_PATH` if th
 ```
 
 Open http://127.0.0.1:8000 for the upload page or http://127.0.0.1:8000/docs for API documentation. The health endpoint reports whether the checkpoint loaded.
+
+## Build and run with Docker
+
+Install Docker Desktop with Compose support. The checkpoint is mounted read-only from `models/` at runtime; it is excluded from the image and Git. Make sure `models/best_model.pt` exists before starting the container.
+
+```powershell
+docker compose up --build -d
+docker compose ps
+docker compose logs -f rwic
+```
+
+Open http://localhost:8000. The container health check turns healthy after the checkpoint loads. Stop the service with `docker compose down`. Rebuild with `docker compose up --build -d` after changing the application.
 
 ## Checks
 
