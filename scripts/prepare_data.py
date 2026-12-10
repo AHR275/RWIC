@@ -52,7 +52,7 @@ def collect_images(root: Path, check_integrity: bool = False) -> tuple[list[tupl
     empty = [label for label in CLASSES if not counts[label]]
     if empty:
         raise ValueError(f"No supported images found for: {', '.join(empty)}")
-    return rows
+    return rows, warnings
 
 
 def stratified_split(

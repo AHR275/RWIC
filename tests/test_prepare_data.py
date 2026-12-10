@@ -11,7 +11,7 @@ def make_class_folders(root: Path, images_per_class: int = 10) -> None:
         folder = root / label
         folder.mkdir(parents=True)
         for index in range(images_per_class):
-            (folder / f"image-{index}.jpg").touch()
+            Image.new("RGB", (10, 10), color="white").save(folder / f"image-{index}.jpg")
 
 
 def test_collect_images_finds_supported_files_and_ignores_other_files(tmp_path: Path) -> None:
