@@ -1,0 +1,1 @@
+"""RWIC application package."""

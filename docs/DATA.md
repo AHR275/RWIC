@@ -1,0 +1,5 @@
+# Dataset and model status
+
+The API scaffold is in place, but no dataset has been selected or committed yet. This is an explicit Stage 2 decision: choose a publicly available dataset with plastic, paper, and metal labels; record its exact source/version, license, label interpretation, class counts, and download steps here. Confirm redistribution terms before copying data into this repository. The preparation utility currently expects a local folder arranged as `ROOT/<class-name>/*`; adapt its class mapping or add a manifest reader if the chosen dataset uses another layout.
+
+Keep raw images and model weights out of Git. The `.gitignore` excludes the local `data/` directory and common checkpoint files under `models/`. Use a deterministic, stratified train/validation/test split and document the seed and split method. Run `python scripts/prepare_data.py --help` for the preparation options. The model loader currently reports an explicit unavailable state until the training milestone supplies a supported artifact.

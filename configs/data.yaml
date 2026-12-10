@@ -1,0 +1,10 @@
+# Stage 2 data preparation defaults. Dataset source and license must be recorded in docs/DATA.md.
+dataset_root: data/raw
+manifest_output: data/splits
+classes:
+  - plastic
+  - paper
+  - metal
+seed: 42
+train_fraction: 0.70
+validation_fraction: 0.15
