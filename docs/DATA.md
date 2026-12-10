@@ -1,5 +1,23 @@
 # Dataset and model status
 
-The API scaffold is in place, but no dataset has been selected or committed yet. This is an explicit Stage 2 decision: choose a publicly available dataset with plastic, paper, and metal labels; record its exact source/version, license, label interpretation, class counts, and download steps here. Confirm redistribution terms before copying data into this repository. The preparation utility currently expects a local folder arranged as `ROOT/<class-name>/*`; adapt its class mapping or add a manifest reader if the chosen dataset uses another layout.
+## Candidate dataset
 
-Keep raw images and model weights out of Git. The `.gitignore` excludes the local `data/` directory and common checkpoint files under `models/`. Use a deterministic, stratified train/validation/test split and document the seed and split method. Run `python scripts/prepare_data.py --help` for the preparation options. The model loader currently reports an explicit unavailable state until the training milestone supplies a supported artifact.
+Use the **plastic**, **paper**, and **metal** classes from the [TrashNet dataset](https://github.com/garythung/trashnet) as the initial dataset candidate. Its repository documents six classes and gives counts for each; the three selected classes have 482 plastic, 594 paper, and 410 metal images in the documented collection. The authors describe images photographed against a white posterboard in sunlight and/or room lighting, so this is a controlled-background prototype dataset rather than evidence of real-world generalization. The repository points to a Google Drive archive and asks users to cite the project.
+
+The source repository is marked MIT licensed, but confirm the license terms that apply to the image archive itself before redistributing or including data in a public artifact. Do not commit dataset images. Record the downloaded archive version/date and final verified counts after obtaining it. Dataset source: https://github.com/garythung/trashnet.
+
+The preparation utility expects the selected three classes arranged locally as `data/raw/plastic/`, `data/raw/paper/`, and `data/raw/metal/`. When extracting TrashNet, copy or link only those three class folders into that layout; keep other classes out of the initial experiment and do not relabel cardboard as paper. The script does not download data.
+
+## Preparation procedure
+
+1. Obtain the dataset archive from the source linked above after checking the applicable terms.
+2. Extract it locally and arrange only `plastic`, `paper`, and `metal` class folders under `data/raw/`.
+3. Inspect for duplicates, mislabeled files, and image quality. The script can verify image decoding and skip corrupt files.
+4. Install the optional data and development dependencies, then run:
+
+   ```bash
+   pip install -e ".[dev,data]"
+   python scripts/prepare_data.py --data-dir data/raw --output-dir data/splits --seed 42 --check-integrity
+   ```
+
+The defaults create a deterministic, stratified 70/15/15 train/validation/test split and CSV manifests with paths relative to the repository. Every class needs at least three readable images. Review printed class counts and open the manifests before training. The seed and split method should be recorded in experiment results. Keep raw images and model weights out of Git; `.gitignore` excludes the local `data/` directory. The model loader reports an explicit unavailable state until the training milestone supplies a supported artifact.

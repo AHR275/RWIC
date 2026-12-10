@@ -1,0 +1,46 @@
+# Recyclable Waste Image Classifier (RWIC)
+
+A small ML application that classifies an uploaded image as **plastic**, **paper**, or **metal**. The repository includes a FastAPI service and a minimal upload page. Training and inference integration will be completed in the next stages.
+
+## Environment setup
+
+Requires Python 3.11 or newer.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev,data]"
+```
+
+## Prepare the dataset
+
+After obtaining the dataset and arranging its plastic, paper, and metal folders under `data/raw/`, generate deterministic split manifests:
+
+```powershell
+python scripts/prepare_data.py --data-dir data/raw --output-dir data/splits --seed 42 --check-integrity
+```
+
+Dataset source, handling notes, and limitations are documented in [`docs/DATA.md`](docs/DATA.md). Dataset images and model weights are excluded from Git.
+
+## Run the application
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+Open http://127.0.0.1:8000 for the upload page or http://127.0.0.1:8000/docs for API documentation. Prediction responds with HTTP 503 until a trained model artifact is available.
+
+## Checks
+
+```powershell
+pytest
+ruff check .
+```
+
+## Repository layout
+
+- `app/`: API, inference boundary, and frontend.
+- `configs/`: data preparation defaults.
+- `scripts/`: data inspection and split generation.
+- `tests/`: API and data preparation tests.
+- `docs/`: dataset provenance and preparation procedure.
