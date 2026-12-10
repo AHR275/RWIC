@@ -4,12 +4,13 @@ A small ML application that classifies an uploaded image as **plastic**, **paper
 
 ## Environment setup
 
-Requires Python 3.11 or newer.
+Requires Python 3.11 or newer. On Windows, use `python` if it is on PATH. If you have multiple Python versions, use the full path to the Python 3.11 executable. The commands below call the virtual environment's Python directly, so activation is optional.
 
 ```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev,data]"
+python --version
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,data]"
+.\.venv\Scripts\python.exe -m pytest
 ```
 
 ## Prepare the dataset
@@ -33,8 +34,8 @@ Open http://127.0.0.1:8000 for the upload page or http://127.0.0.1:8000/docs for
 ## Checks
 
 ```powershell
-pytest
-ruff check .
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\ruff.exe check .
 ```
 
 ## Repository layout
@@ -44,3 +45,4 @@ ruff check .
 - `scripts/`: data inspection and split generation.
 - `tests/`: API and data preparation tests.
 - `docs/`: dataset provenance and preparation procedure.
+
