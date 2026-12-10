@@ -37,11 +37,19 @@ The first training run downloads MobileNetV3 Small's pretrained weights. Trainin
 
 ## Run the application
 
+Install the inference extra so the service can load the trained checkpoint:
+
 ```powershell
-uvicorn app.main:app --reload
+\.venv\Scripts\python.exe -m pip install -e ".[inference]"
 ```
 
-Open http://127.0.0.1:8000 for the upload page or http://127.0.0.1:8000/docs for API documentation. Prediction responds with HTTP 503 until a trained model artifact is available.
+By default the service loads `models/best_model.pt`. Set `RWIC_MODEL_PATH` if the checkpoint is stored elsewhere. Without a checkpoint, the API still starts, `/health` reports `model_loaded: false`, and `/predict` responds with HTTP 503.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+Open http://127.0.0.1:8000 for the upload page or http://127.0.0.1:8000/docs for API documentation. The health endpoint reports whether the checkpoint loaded.
 
 ## Checks
 

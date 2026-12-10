@@ -48,7 +48,7 @@ async def predict(request: Request, file: UploadFile = File(...)) -> dict[str, o
     try:
         image = Image.open(BytesIO(content)).convert("RGB")
         image.load()
-    except (UnidentifiedImageError, OSError, ValueError) as exc:
+    except (Image.DecompressionBombError, UnidentifiedImageError, OSError, ValueError) as exc:
         raise HTTPException(status_code=400, detail="Please upload a valid image file.") from exc
 
     try:

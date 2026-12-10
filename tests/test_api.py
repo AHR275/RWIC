@@ -1,6 +1,13 @@
+import pytest
 from fastapi.testclient import TestClient
 
+from app.inference import UnavailablePredictor
 from app.main import app
+
+
+@pytest.fixture(autouse=True)
+def disable_local_checkpoint(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("app.main.load_predictor", lambda: UnavailablePredictor())
 
 
 def test_homepage_serves_frontend() -> None:
