@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image, UnidentifiedImageError
 
-CLASSES = ("plastic", "paper", "metal")
+CLASSES = ("plastic", "paper", "metal", "glass")
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 
 

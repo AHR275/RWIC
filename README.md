@@ -1,6 +1,6 @@
 # Recyclable Waste Image Classifier (RWIC)
 
-A small ML application that classifies an uploaded image as **plastic**, **paper**, or **metal**. The repository includes a FastAPI service and a minimal upload page. Training and inference integration will be completed in the next stages.
+A small ML application that classifies an uploaded image as **plastic**, **paper**, **metal**, or **glass**. The repository includes a FastAPI service and a minimal upload page. Training and inference integration will be completed in the next stages.
 
 ## Environment setup
 
@@ -15,7 +15,7 @@ python -m venv .venv
 
 ## Prepare the dataset
 
-After obtaining the dataset and arranging its plastic, paper, and metal folders under `data/raw/`, generate deterministic split manifests:
+After obtaining the dataset and arranging its plastic, paper, metal, and glass folders under `data/raw/`, generate deterministic split manifests:
 
 ```powershell
 python scripts/prepare_data.py --data-dir data/raw --output-dir data/splits --seed 42 --check-integrity

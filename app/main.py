@@ -20,7 +20,11 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="RWIC", description="Plastic, paper, or metal image classification API", lifespan=lifespan)
+app = FastAPI(
+    title="RWIC",
+    description="Plastic, paper, metal, or glass image classification API",
+    lifespan=lifespan,
+)
 FRONTEND_DIR = Path(__file__).parent / "frontend"
 app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 

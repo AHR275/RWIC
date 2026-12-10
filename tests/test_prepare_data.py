@@ -7,7 +7,7 @@ from scripts.prepare_data import collect_images, inspect_image, stratified_split
 
 
 def make_class_folders(root: Path, images_per_class: int = 10) -> None:
-    for label in ("plastic", "paper", "metal"):
+    for label in ("plastic", "paper", "metal", "glass"):
         folder = root / label
         folder.mkdir(parents=True)
         for index in range(images_per_class):
@@ -20,9 +20,9 @@ def test_collect_images_finds_supported_files_and_ignores_other_files(tmp_path: 
 
     rows, warnings = collect_images(tmp_path)
 
-    assert len(rows) == 30
+    assert len(rows) == 40
     assert warnings == []
-    assert {label for _, label in rows} == {"plastic", "paper", "metal"}
+    assert {label for _, label in rows} == {"plastic", "paper", "metal", "glass"}
 
 
 def test_collect_images_reports_missing_class_folder(tmp_path: Path) -> None:
@@ -40,7 +40,7 @@ def test_split_is_stratified_deterministic_and_disjoint(tmp_path: Path) -> None:
     second = stratified_split(rows, seed=42, train_fraction=0.7, validation_fraction=0.15)
 
     assert first == second
-    assert [len(first[name]) for name in ("train", "validation", "test")] == [21, 3, 6]
+    assert [len(first[name]) for name in ("train", "validation", "test")] == [28, 4, 8]
     paths = [path for split in first.values() for path, _ in split]
     assert len(paths) == len(set(paths))
 
@@ -69,7 +69,7 @@ def test_integrity_check_skips_unreadable_images(tmp_path: Path) -> None:
 
     rows, warnings = collect_images(tmp_path, check_integrity=True)
 
-    assert len(rows) == 30
+    assert len(rows) == 40
     assert len(warnings) == 1
     assert "broken.jpg" in warnings[0]
 
@@ -98,4 +98,7 @@ def test_each_split_has_each_class_at_minimum_supported_size(tmp_path: Path) -> 
 
     splits = stratified_split(rows, seed=42, train_fraction=0.7, validation_fraction=0.15)
 
-    assert all({label for _, label in split} == {"plastic", "paper", "metal"} for split in splits.values())
+    assert all(
+        {label for _, label in split} == {"plastic", "paper", "metal", "glass"}
+        for split in splits.values()
+    )

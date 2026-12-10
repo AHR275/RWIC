@@ -5,7 +5,7 @@ from typing import Protocol
 
 from PIL import Image
 
-CLASSES = ("plastic", "paper", "metal")
+CLASSES = ("plastic", "paper", "metal", "glass")
 
 
 class Predictor(Protocol):

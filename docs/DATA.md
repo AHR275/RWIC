@@ -2,16 +2,16 @@
 
 ## Candidate dataset
 
-Use the **plastic**, **paper**, and **metal** classes from the [TrashNet dataset](https://github.com/garythung/trashnet) as the initial dataset candidate. Its repository documents six classes and gives counts for each; the three selected classes have 482 plastic, 594 paper, and 410 metal images in the documented collection. The authors describe images photographed against a white posterboard in sunlight and/or room lighting, so this is a controlled-background prototype dataset rather than evidence of real-world generalization. The repository points to a Google Drive archive and asks users to cite the project.
+Use the **plastic**, **paper**, **metal**, and **glass** classes from the [TrashNet dataset](https://github.com/garythung/trashnet). Its repository documents six classes and gives counts for each; the selected classes have 482 plastic, 594 paper, 410 metal, and 501 glass images in the classic collection. The authors describe images photographed against a white posterboard in sunlight and/or room lighting, so this is a controlled-background prototype dataset rather than evidence of real-world generalization. The repository points to downloadable archives and asks users to cite the project.
 
 The source repository is marked MIT licensed, but confirm the license terms that apply to the image archive itself before redistributing or including data in a public artifact. Do not commit dataset images. Record the downloaded archive version/date and final verified counts after obtaining it. Dataset source: https://github.com/garythung/trashnet.
 
-The preparation utility expects the selected three classes arranged locally as `data/raw/plastic/`, `data/raw/paper/`, and `data/raw/metal/`. When extracting TrashNet, copy or link only those three class folders into that layout; keep other classes out of the initial experiment and do not relabel cardboard as paper. The script does not download data.
+The preparation utility expects the selected four classes arranged locally as `data/raw/plastic/`, `data/raw/paper/`, `data/raw/metal/`, and `data/raw/glass/`. When extracting TrashNet, copy or link only those four class folders into that layout; keep `cardboard` and `trash` out of this experiment and do not relabel cardboard as paper. The script does not download data.
 
 ## Preparation procedure
 
 1. Obtain the dataset archive from the source linked above after checking the applicable terms.
-2. Extract it locally and arrange only `plastic`, `paper`, and `metal` class folders under `data/raw/`.
+2. Extract it locally and arrange only `plastic`, `paper`, `metal`, and `glass` class folders under `data/raw/`.
 3. Inspect for duplicates, mislabeled files, and image quality. The script can verify image decoding and skip corrupt files.
 4. Install the optional data and development dependencies, then run:
 
