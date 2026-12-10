@@ -23,6 +23,18 @@ python scripts/prepare_data.py --data-dir data/raw --output-dir data/splits --se
 
 Dataset source, handling notes, and limitations are documented in [`docs/DATA.md`](docs/DATA.md). Dataset images and model weights are excluded from Git.
 
+## Train and evaluate the baseline
+
+First generate the Stage 2 manifests, then install the training dependencies and run the configured transfer-learning pipeline:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,data,train]"
+.\.venv\Scripts\python.exe scripts\prepare_data.py --data-dir data\raw --output-dir data\splits --seed 42 --check-integrity
+.\.venv\Scripts\python.exe scripts\train.py
+```
+
+The first training run downloads MobileNetV3 Small's pretrained weights. Training uses CUDA when available and CPU otherwise. Hydra settings live in `configs/train.yaml`; for example, override the epoch count with `.\.venv\Scripts\python.exe scripts\train.py training.epochs=3`. The best validation checkpoint is written to `models/best_model.pt`; test metrics and the per-class confusion matrix are written to `reports/generated/test_metrics.json`.
+
 ## Run the application
 
 ```powershell
@@ -45,4 +57,3 @@ Open http://127.0.0.1:8000 for the upload page or http://127.0.0.1:8000/docs for
 - `scripts/`: data inspection and split generation.
 - `tests/`: API and data preparation tests.
 - `docs/`: dataset provenance and preparation procedure.
-

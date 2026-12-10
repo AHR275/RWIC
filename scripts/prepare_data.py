@@ -109,7 +109,7 @@ def main() -> None:
     try:
         rows, warnings = collect_images(args.data_dir, check_integrity=args.check_integrity)
         splits = stratified_split(rows, args.seed, args.train_fraction, args.validation_fraction)
-        write_manifests(splits, args.output_dir, relative_to=args.data_dir.parent)
+        write_manifests(splits, args.output_dir, relative_to=Path.cwd())
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(f"Found {len(rows)} images. Wrote split manifests to {args.output_dir}.")
