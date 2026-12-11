@@ -17,7 +17,7 @@ Prediction-class mix shift is only a drift proxy. Different customer traffic can
 
 1. Install and initialize the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) with an account allowed to manage Cloud Run, Cloud Storage, service accounts, and Monitoring.
 2. Select or create a Google Cloud project with billing enabled. Stage 8 does not create a project or configure billing.
-3. Train the model so `models/best_model.pt` exists locally. The model artifact is ignored by Git and uploaded directly from your machine to your selected private bucket.
+3. Ensure the selected `models/best_model.pt` checkpoint is present in the repository checkout. The Cloud Run script uploads this checkpoint to your selected private bucket; Render instead uses the checkpoint packaged in the Docker image.
 4. Choose a globally unique Cloud Storage bucket name. The script creates a regional bucket with uniform bucket-level access if it does not already exist.
 
 ## Deploy from Windows PowerShell

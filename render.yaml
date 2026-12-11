@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: rwic
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: RWIC_MODEL_PATH
+        value: /app/models/best_model.pt

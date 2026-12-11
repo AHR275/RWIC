@@ -4,7 +4,6 @@ services:
     ports:
       - "8000:8000"
     environment:
+      PORT: 8000
       RWIC_MODEL_PATH: /app/models/best_model.pt
-    volumes:
-      - ./models:/app/models:ro
     restart: unless-stopped

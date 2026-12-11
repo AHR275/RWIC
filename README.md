@@ -21,7 +21,7 @@ After obtaining the dataset and arranging its plastic, paper, metal, and glass f
 python scripts/prepare_data.py --data-dir data/raw --output-dir data/splits --seed 42 --check-integrity
 ```
 
-Dataset source, handling notes, and limitations are documented in [`docs/DATA.md`](docs/DATA.md). Dataset images and model weights are excluded from Git.
+Dataset source, handling notes, and limitations are documented in [`docs/DATA.md`](docs/DATA.md). Raw dataset images and generated outputs are excluded from Git. The trained `models/best_model.pt` checkpoint is included so Docker and Render deployments can make predictions.
 
 ## Train and evaluate the baseline
 
@@ -53,7 +53,7 @@ Open http://127.0.0.1:8000 for the upload page or http://127.0.0.1:8000/docs for
 
 ## Build and run with Docker
 
-Install Docker Desktop with Compose support. The checkpoint is mounted read-only from `models/` at runtime; it is excluded from the image and Git. Make sure `models/best_model.pt` exists before starting the container.
+Install Docker Desktop with Compose support. The trained checkpoint is copied into the image from `models/best_model.pt`, so include the file before building the container.
 
 ```powershell
 docker compose up --build -d
@@ -62,6 +62,10 @@ docker compose logs -f rwic
 ```
 
 Open http://localhost:8000. The container health check turns healthy after the checkpoint loads. Stop the service with `docker compose down`. Rebuild with `docker compose up --build -d` after changing the application.
+
+## Deploy on Render
+
+The root `render.yaml` Blueprint configures a Docker web service in Frankfurt. It sets `PORT=10000` for Render, uses `/health` for the service health check, and loads the checkpoint packaged into the image. Connect the GitHub repository in Render and deploy the `stage-8-cloud-monitoring` branch (or the branch where this configuration is merged). Setup and plan limitations are in [`docs/RENDER.md`](docs/RENDER.md).
 
 ## Optional Google Cloud deployment (Stage 8)
 
