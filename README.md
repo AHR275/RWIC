@@ -1,6 +1,6 @@
 # Recyclable Waste Image Classifier (RWIC)
 
-A small ML application that classifies an uploaded image as **plastic**, **paper**, **metal**, or **glass**. The repository includes a FastAPI service and a minimal upload page. Training and inference integration will be completed in the next stages.
+A small ML application that classifies an uploaded image as **plastic**, **paper**, **metal**, or **glass**. The repository includes a trained MobileNetV3 baseline, a FastAPI service, and a minimal upload page. See [`docs/CLOUD.md`](docs/CLOUD.md) for the optional Google Cloud deployment and monitoring path.
 
 ## Environment setup
 
@@ -63,6 +63,10 @@ docker compose logs -f rwic
 
 Open http://localhost:8000. The container health check turns healthy after the checkpoint loads. Stop the service with `docker compose down`. Rebuild with `docker compose up --build -d` after changing the application.
 
+## Optional Google Cloud deployment (Stage 8)
+
+Stage 8 includes a private-by-default Cloud Run deployment script, Cloud Storage model artifact setup, Cloud Monitoring alert policies, and prediction-mix monitoring. Prerequisites, deployment steps, and cost controls are in [`docs/CLOUD.md`](docs/CLOUD.md). Deployment creates billable cloud resources in your selected project.
+
 ## Checks
 
 ```powershell
@@ -73,7 +77,7 @@ Open http://localhost:8000. The container health check turns healthy after the c
 ## Repository layout
 
 - `app/`: API, inference boundary, and frontend.
-- `configs/`: data preparation defaults.
-- `scripts/`: data inspection and split generation.
+- `configs/`: training, data preparation, and cloud monitoring defaults.
+- `scripts/`: data preparation, training, cloud deployment, and drift review tools.
 - `tests/`: API and data preparation tests.
 - `docs/`: dataset provenance and preparation procedure.
