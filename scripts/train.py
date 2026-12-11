@@ -290,9 +290,7 @@ def main(config: DictConfig) -> None:
     (output_dir / "training_history.json").write_text(
         json.dumps(history, indent=2), encoding="utf-8"
     )
-    (output_dir / "test_metrics.json").write_text(
-        json.dumps(results, indent=2), encoding="utf-8"
-    )
+    (output_dir / "test_metrics.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"Best checkpoint: {checkpoint_path}")
     print(f"Test accuracy: {test_metrics['accuracy']:.3f}")
     print(f"Test metrics: {output_dir / 'test_metrics.json'}")

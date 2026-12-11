@@ -28,7 +28,9 @@ def inspect_image(path: Path) -> tuple[bool, str]:
         return False, str(exc) or "image could not be decoded"
 
 
-def collect_images(root: Path, check_integrity: bool = False) -> tuple[list[tuple[Path, str]], list[str]]:
+def collect_images(
+    root: Path, check_integrity: bool = False
+) -> tuple[list[tuple[Path, str]], list[str]]:
     """Collect supported image paths from `root/<class>/<image>` folders.
 
     When `check_integrity` is true, unreadable images are skipped and returned as warnings.
@@ -71,7 +73,9 @@ def stratified_split(
             raise ValueError(f"Class '{label}' needs at least 3 images to populate all splits.")
         rng.shuffle(items)
         train_end = min(max(1, int(len(items) * train_fraction)), len(items) - 2)
-        validation_end = max(train_end + 1, int(len(items) * (train_fraction + validation_fraction)))
+        validation_end = max(
+            train_end + 1, int(len(items) * (train_fraction + validation_fraction))
+        )
         validation_end = min(validation_end, len(items) - 1)
         splits["train"].extend(items[:train_end])
         splits["validation"].extend(items[train_end:validation_end])
@@ -91,13 +95,19 @@ def write_manifests(
         with (output / f"{split}.csv").open("w", newline="", encoding="utf-8") as handle:
             writer = csv.writer(handle)
             writer.writerow(("path", "label"))
-            writer.writerows((path.resolve().relative_to(root).as_posix(), label) for path, label in rows)
+            writer.writerows(
+                (path.resolve().relative_to(root).as_posix(), label) for path, label in rows
+            )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=Path("data/raw"), help="Class-folder dataset root")
-    parser.add_argument("--output-dir", type=Path, default=Path("data/splits"), help="Manifest output folder")
+    parser.add_argument(
+        "--data-dir", type=Path, default=Path("data/raw"), help="Class-folder dataset root"
+    )
+    parser.add_argument(
+        "--output-dir", type=Path, default=Path("data/splits"), help="Manifest output folder"
+    )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--train-fraction", type=float, default=0.70)
     parser.add_argument("--validation-fraction", type=float, default=0.15)
@@ -117,7 +127,8 @@ def main() -> None:
         print(f"WARNING: {warning}")
     for split, items in splits.items():
         counts = Counter(label for _, label in items)
-        print(f"{split}: {len(items)} images ({', '.join(f'{label}={counts[label]}' for label in CLASSES)})")
+        class_summary = ", ".join(f"{label}={counts[label]}" for label in CLASSES)
+        print(f"{split}: {len(items)} images ({class_summary})")
 
 
 if __name__ == "__main__":

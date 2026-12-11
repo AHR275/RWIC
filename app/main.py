@@ -61,7 +61,10 @@ class PredictionMixMonitor:
                 psi_threshold=DRIFT_PSI_THRESHOLD,
                 baseline_distribution=expected,
                 observed_distribution=observed,
-                interpretation="Prediction-class mix shift proxy; investigate input data and class mix before acting.",
+                interpretation=(
+                    "Prediction-class mix shift proxy; investigate input data and class mix "
+                    "before acting."
+                ),
             )
         self.counts.clear()
 

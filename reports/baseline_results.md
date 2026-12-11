@@ -43,4 +43,4 @@ Paper is the strongest class in this run. Glass has the lowest F1, with eight gl
 
 These numbers describe one held-out split of the resized [TrashNet dataset](https://github.com/garythung/trashnet). Its images use controlled backgrounds, so this result does not establish performance on arbitrary real-world photos or local recycling rules. Keep the test split untouched during further tuning and report any later evaluation separately.
 
-The model checkpoint is generated at `models/best_model.pt`; detailed machine-readable results and epoch history are generated under `reports/generated/`. Those data and model artifacts are excluded from Git. The configuration is tracked in `configs/train.yaml`.
+The selected model checkpoint is stored at `models/best_model.pt` and committed for Docker/Render deployment. Detailed machine-readable results and epoch history are generated under `reports/generated/` and remain excluded from Git. The configuration is tracked in `configs/train.yaml`.

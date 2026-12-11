@@ -10,3 +10,4 @@ models/*.pt
 models/*.pth
 !models/best_model.pt
 reports/generated/
+site/

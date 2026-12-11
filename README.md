@@ -13,6 +13,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest
 ```
 
+Install the Git commit hooks once per checkout with `\.venv\Scripts\pre-commit.exe install`. They run Ruff checks before commits; CI also runs the hooks on pushes and pull requests.
+
 ## Prepare the dataset
 
 After obtaining the dataset and arranging its plastic, paper, metal, and glass folders under `data/raw/`, generate deterministic split manifests:
@@ -70,6 +72,10 @@ The root `render.yaml` Blueprint configures a Docker web service in Frankfurt. I
 ## Optional Google Cloud deployment (Stage 8)
 
 Stage 8 includes a private-by-default Cloud Run deployment script, Cloud Storage model artifact setup, Cloud Monitoring alert policies, and prediction-mix monitoring. Prerequisites, deployment steps, and cost controls are in [`docs/CLOUD.md`](docs/CLOUD.md). Deployment creates billable cloud resources in your selected project.
+
+## Documentation site
+
+The project docs use MkDocs Material with generated API reference pages. Preview locally with `python -m pip install -e ".[docs]"` and `python -m mkdocs serve`. The GitHub Pages workflow builds docs on pushes to `deploy`; enable **Settings → Pages → Build and deployment → GitHub Actions** to publish the site. See [`docs/index.md`](docs/index.md).
 
 ## Checks
 

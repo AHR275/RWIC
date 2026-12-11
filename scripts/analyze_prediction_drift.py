@@ -54,12 +54,8 @@ def population_stability_index(
     smoothing = 0.5
     baseline_total = sum(baseline.values()) + smoothing * len(CLASSES)
     observed_total = sum(observed.values()) + smoothing * len(CLASSES)
-    expected_rates = {
-        label: (baseline[label] + smoothing) / baseline_total for label in CLASSES
-    }
-    observed_rates = {
-        label: (observed[label] + smoothing) / observed_total for label in CLASSES
-    }
+    expected_rates = {label: (baseline[label] + smoothing) / baseline_total for label in CLASSES}
+    observed_rates = {label: (observed[label] + smoothing) / observed_total for label in CLASSES}
     psi = sum(
         (observed_rates[label] - expected_rates[label])
         * math.log(observed_rates[label] / expected_rates[label])
@@ -72,7 +68,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--predictions", type=Path, required=True, help="Cloud Logging JSON export")
     parser.add_argument(
-        "--baseline", type=Path, default=Path("configs/drift_baseline.json"), help="Training class counts"
+        "--baseline",
+        type=Path,
+        default=Path("configs/drift_baseline.json"),
+        help="Training class counts",
     )
     parser.add_argument("--psi-threshold", type=float, default=0.2)
     parser.add_argument("--min-samples", type=int, default=100)
@@ -98,7 +97,9 @@ def main() -> None:
         "drift_detected": drift_detected,
         "baseline_distribution": expected_rates,
         "observed_distribution": observed_rates,
-        "interpretation": "Prediction-class mix shift proxy; investigate input data and class mix before acting.",
+        "interpretation": (
+            "Prediction-class mix shift proxy; investigate input data and class mix before acting."
+        ),
     }
     print(json.dumps(result, indent=2))
     if not enough_data:

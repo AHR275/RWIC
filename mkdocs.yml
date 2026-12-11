@@ -1,0 +1,35 @@
+site_name: RWIC Documentation
+site_description: Recyclable waste image classification project
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - navigation.sections
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            docstring_style: google
+            show_source: true
+
+markdown_extensions:
+  - admonition
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Overview: index.md
+  - Architecture: architecture.md
+  - API reference: api.md
+  - Dataset: DATA.md
+  - Render deployment: RENDER.md
+  - Google Cloud option: CLOUD.md
