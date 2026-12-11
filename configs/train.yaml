@@ -1,0 +1,35 @@
+# Run from the RWIC repository root: python scripts/train.py
+seed: 42
+classes:
+  - plastic
+  - paper
+  - metal
+  - glass
+
+data:
+  train_manifest: data/splits/train.csv
+  validation_manifest: data/splits/validation.csv
+  test_manifest: data/splits/test.csv
+  image_size: 224
+  batch_size: 32
+  num_workers: 0
+
+model:
+  architecture: mobilenet_v3_small
+  weights: DEFAULT
+  learning_rate: 0.001
+  weight_decay: 0.0001
+
+training:
+  epochs: 5
+
+paths:
+  checkpoint: models/best_model.pt
+  output_dir: reports/generated
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

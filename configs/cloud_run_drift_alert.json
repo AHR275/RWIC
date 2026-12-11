@@ -1,0 +1,15 @@
+{
+  "displayName": "RWIC prediction mix shift detected",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "RWIC drift analysis reported a class mix shift",
+      "conditionMatchedLog": {
+        "filter": "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"rwic\" AND jsonPayload.event=\"rwic_prediction_mix_drift\""
+      }
+    }
+  ],
+  "notificationChannels": [],
+  "alertStrategy": {"autoClose": "604800s"},
+  "enabled": true
+}

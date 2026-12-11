@@ -1,0 +1,12 @@
+{
+  "dataset": "TrashNet classic resized four-class subset",
+  "seed": 42,
+  "class_counts": {
+    "train": {
+      "plastic": 337,
+      "paper": 415,
+      "metal": 287,
+      "glass": 350
+    }
+  }
+}
