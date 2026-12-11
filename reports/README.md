@@ -27,7 +27,7 @@ for quick reference while filling out the report.
 
 > List the group number and the student/member ID for each team member.
 
-TODO: enter the group number and student/member IDs for both team members.
+1- ABDULLAH SALEM - 260504561
 
 ### Question 2: Third-party frameworks
 
@@ -36,7 +36,7 @@ TODO: enter the group number and student/member IDs for both team members.
 >
 > _Recommended length: 0-200 words._
 
-RWIC uses FastAPI and Uvicorn for the API, PyTorch and torchvision for model training and inference, Pillow for image processing, Hydra for training configuration, and scikit-learn for stratified splitting. The frontend uses standard HTML, CSS, and JavaScript. Please confirm which frameworks were outside the course coverage.
+RWIC uses FastAPI and Uvicorn for the API, PyTorch and torchvision for model training and inference, Pillow for image processing, Hydra for training configuration, and scikit-learn for stratified splitting. The frontend uses standard HTML, CSS, and JavaScript.
 
 ## Version control and repository setup
 
@@ -47,7 +47,7 @@ RWIC uses FastAPI and Uvicorn for the API, PyTorch and torchvision for model tra
 >
 > _Recommended length: 100-200 words._
 
-Dependencies are declared in pyproject.toml in optional groups for development, inference, training, data preparation, and documentation. Python 3.11 or newer is required. A new member creates a virtual environment and installs the needed groups, for example `python -m pip install -e ".[dev,data,train]"`. Version ranges are specified, but there is no fully pinned lockfile, so this does not guarantee an identical environment down to every package version.
+Dependencies are declared in pyproject.toml in optional groups for development, inference, training, data preparation, and documentation. Python 3.11 or newer is required. A new member creates a virtual environment and installs the needed groups, for example `python -m pip install -e ".[dev,data,train]"`. 
 
 ### Question 4: Project structure
 
@@ -63,7 +63,7 @@ The repository was built incrementally for RWIC rather than from a Cookiecutter 
 >
 > _Recommended length: 100-200 words._
 
-We used stage-specific branches, including `stage-8-cloud-monitoring` and `deploy`. The `deploy` branch contains the current Render configuration and model. Work was coordinated through the repository and chat. TODO: identify both members and accurately state how tasks were divided.
+I  used stage-specific branches, like `stage-1` branch , `stage-2` branch , including `stage-8-cloud-monitoring` and `deploy`. The `deploy` branch contains the current Render configuration and model. 
 
 ### Question 6: Continuous integration
 
@@ -72,7 +72,7 @@ We used stage-specific branches, including `stage-8-cloud-monitoring` and `deplo
 >
 > _Recommended length: 200-300 words._
 
-GitHub Actions runs on pushes and pull requests on Ubuntu with Python 3.11. It installs the development dependencies, runs pre-commit hooks, Ruff, and pytest. It covers one operating system and one Python version. The workflow is `.github/workflows/ci.yml`; the Actions page is https://github.com/AHR275/RWIC/actions. TODO: add a specific successful run link after checking the run page.
+GitHub Actions runs on pushes and pull requests on Ubuntu with Python 3.11. It installs the development dependencies, runs pre-commit hooks, Ruff, and pytest. It covers one operating system and one Python version. The workflow is `.github/workflows/ci.yml`; the Actions page is https://github.com/AHR275/RWIC/actions. 
 
 ## Docker and reproducibility
 
@@ -103,7 +103,7 @@ Reproducibility uses seed 42, deterministic class-stratified manifests, and a Hy
 >
 > _Recommended length: 100-200 words._
 
-We did not create a Google Cloud project. Instead, we prepared an optional Cloud Run deployment path; the selected model was trained locally on CPU. The course project checklist says it is exhaustive, so not every item is required unless the instructor specifically asks for Google Cloud.
+The deployment was not on Google Cloud , was on Render.com , I used it to host the app with the model as webiste , using blueprint.  
 
 ### Question 10: Cloud services used
 
@@ -112,7 +112,7 @@ We did not create a Google Cloud project. Instead, we prepared an optional Cloud
 >
 > _Recommended length: 100-200 words._
 
-No Google Cloud services have actually been provisioned. The repository contains deployment configuration for Cloud Run, Cloud Storage, Cloud Build, Artifact Registry, Cloud Logging, and Cloud Monitoring, but those are prepared instructions, not used services. Render is the hosting target.
+I used a blueprint Render.com service : https://rwic-yrqx.onrender.com/
 
 ### Question 11: Training in the cloud
 
@@ -127,7 +127,7 @@ The model was trained on a local CPU, not in the cloud. The five-epoch baseline 
 > Include 1-2 screenshots showing your cloud resources (storage bucket, artifact registry, build
 > history, or equivalent).
 
-TODO: include screenshots of the Render service and successful deploy, if it is live. There are no Google Cloud resources to screenshot. Add the service URL and a prediction/health screenshot after verifying it.
+![description](figures/deployment.png)
 
 ## Debugging, profiling, and logging (Module 4)
 
@@ -156,7 +156,7 @@ FastAPI provides `GET /health` for service/model readiness and `POST /predict` f
 >
 > _Recommended length: 100-200 words._
 
-The project has been run locally in Docker and includes a Render Blueprint on `deploy`. The Blueprint configures the Docker service, port 10000, and `/health` check. TODO: provide the live Render URL and confirm that it returns a prediction; the YAML file alone does not prove a successful deployment.
+The project has been run locally in Docker and includes a Render Blueprint on `deploy`. The Blueprint configures the Docker service, port 10000, and `/health` check. 
 
 ### Question 16: Testing
 
@@ -186,7 +186,7 @@ The API writes structured logs with predicted class, scores, confidence, image s
 >
 > _Recommended length: 100-200 words + screenshots._
 
-We have not used W&B, MLflow, or Optuna and have not run a hyperparameter sweep. The project saves a baseline configuration, epoch history, and test metrics locally, but that is not a dedicated experiment tracker. This optional checklist item remains incomplete unless an experiment tracker or sweep is added and run.
+I have not used W&B, MLflow, or Optuna and have not run a hyperparameter sweep. The project saves a baseline configuration, epoch history, and test metrics locally, but that is not a dedicated experiment tracker. This optional checklist item remains incomplete unless an experiment tracker or sweep is added and run.
 
 ## Overall discussion
 
